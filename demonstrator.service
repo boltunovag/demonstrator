@@ -1,0 +1,25 @@
+[Unit]
+Description=Demonstrator Telegram Bot
+After=network.target multi-user.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=alex
+WorkingDirectory=/opt/DEMONSTRATOR
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/alex/.Xauthority
+ExecStart=/usr/bin/python3 /opt/DEMONSTRATOR/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Безопасность
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
